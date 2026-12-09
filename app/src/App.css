@@ -11,12 +11,27 @@ body { font-size: 16px; line-height: 24px; }
 /* Foco de teclado em tudo que o casco desenha (o Relevo cuida dos próprios componentes). */
 .menu-item:focus-visible { outline: none; box-shadow: var(--focus-ring), var(--shadow-raised-sm); }
 
-/* Menu fixo; só o conteúdo rola. */
-.casco { display: grid; grid-template-columns: 260px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100vh; overflow: hidden; }
+/* Barra de título própria em cima; embaixo, menu fixo e só o conteúdo rola. */
+.janela { display: grid; grid-template-rows: 40px minmax(0, 1fr); height: 100vh; overflow: hidden; }
+.casco { display: grid; grid-template-columns: 260px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-height: 0; }
+
+/* Barra de título (substitui a do Windows) */
+.barra-titulo { display: flex; align-items: center; justify-content: space-between; height: 40px; padding-left: var(--space-6); user-select: none; -webkit-user-select: none; }
+.barra-titulo-nome { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.barra-titulo-botoes { display: flex; align-items: center; gap: var(--space-2); padding-right: var(--space-2); height: 100%; }
+.barra-btn {
+  width: 40px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ink-muted);
+  font-size: 18px; cursor: pointer; transition: box-shadow .15s ease, color .15s ease, background .15s ease;
+}
+.barra-btn:hover { color: var(--ink); background: var(--surface); box-shadow: var(--shadow-raised-sm); }
+.barra-btn:active { box-shadow: var(--shadow-pressed); }
+.barra-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+/* Fechar fica vermelho ao passar o mouse, como no Windows. */
+.barra-btn-fechar:hover { background: var(--danger); color: var(--on-danger); box-shadow: var(--shadow-raised-sm); }
 
 /* Menu lateral */
-.menu { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6) var(--space-4); overflow-y: auto; }
-.menu-marca { margin: 0 0 var(--space-4) var(--space-3); font-size: 20px; line-height: 28px; font-weight: 500; }
+.menu { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-4) var(--space-6); overflow-y: auto; }
 .menu-grupo { margin: var(--space-6) 0 var(--space-2) var(--space-3); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
 .menu-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .menu-rodape { margin-top: auto; padding-top: var(--space-6); }

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { AJUSTES, GRUPOS, INICIO, TODOS, porId, type Modulo, type ModuloId } from "./modulos";
 import { pendenciasInicio, type Inicio as DadosInicio } from "./api";
+import BarraTitulo from "./BarraTitulo";
 import Inicio from "./telas/Inicio";
 import Ajustes from "./telas/Ajustes";
 import EmConstrucao from "./telas/EmConstrucao";
@@ -75,9 +76,10 @@ export default function App() {
   };
 
   return (
+    <div className="janela">
+    <BarraTitulo titulo="LD7 Multitool" />
     <div className="casco">
       <nav className="menu" aria-label="Módulos">
-        <p className="menu-marca">LD7 Multitool</p>
         <ul className="menu-lista">{item(INICIO)}</ul>
         {GRUPOS.map((g) => (
           <section key={g.nome} aria-labelledby={`grupo-${g.nome}`}>
@@ -101,6 +103,7 @@ export default function App() {
           </div>
         ))}
       </main>
+    </div>
     </div>
   );
 }
